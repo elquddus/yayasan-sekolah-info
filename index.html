@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dzikru Digital — Jasa Website &amp; Aplikasi Terpadu Yayasan &amp; Sekolah</title>
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FDFBF7',
+            navy: {
+              DEFAULT: '#0F2A4A',
+              light: '#1B3F6B',
+              dark: '#091A2E'
+            },
+            skyaccent: {
+              DEFAULT: '#0EA5E9',
+              hover: '#0284C7',
+              soft: '#F0F9FF'
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #FDFBF7;
+      color: #0F2A4A;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    /* Transisi Tab Panel */
+    .tab-panel {
+      display: none;
+    }
+    .tab-panel.active {
+      display: grid;
+      animation: fadeIn 0.25s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    /* Accordion FAQ */
+    .faq-content {
+      display: none;
+    }
+    .faq-item.open .faq-content {
+      display: block;
+    }
+    .faq-item.open .faq-chevron {
+      transform: rotate(180deg);
+    }
+  </style>
+</head>
+<body class="bg-cream text-navy antialiased selection:bg-skyaccent/20 selection:text-navy">
+
+  <!-- 1. NAVBAR STICKY -->
+  <header class="sticky top-0 z-50 bg-cream/95 backdrop-blur-md border-b border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <!-- Logo -->
+      <a href="#beranda" class="flex items-center gap-2.5 shrink-0">
+        <div class="w-9 h-9 rounded-xl bg-navy text-skyaccent flex items-center justify-center shadow-sm">
+          <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+        </div>
+        <div class="leading-tight">
+          <span class="block font-extrabold text-sm sm:text-base text-navy tracking-tight">Dzikru Digital</span>
+          <span class="block text-[10px] sm:text-[11px] font-bold text-skyaccent uppercase tracking-wider">Solusi Yayasan &amp; Sekolah</span>
+        </div>
+      </a>
+
+      <!-- Menu Desktop -->
+      <nav class="hidden lg:flex items-center gap-5 text-sm font-semibold text-slate-600">
+        <a href="#masalah" class="hover:text-navy transition-colors">Latar Belakang</a>
+        <a href="#solusi" class="hover:text-navy transition-colors">Solusi</a>
+        <a href="#fitur" class="hover:text-navy transition-colors">Fitur</a>
+        <a href="#perbandingan" class="hover:text-navy transition-colors">Perbandingan</a>
+        <a href="#portofolio" class="hover:text-navy transition-colors">Live Demo</a>
+        <a href="#faq" class="hover:text-navy transition-colors">Q&amp;A</a>
+      </nav>
+
+      <!-- Tombol CTA Navbar & Hamburger -->
+      <div class="flex items-center gap-2 shrink-0">
+        <a href="https://wa.me/6285693945592?text=Assalamu%27alaikum%20Dzikru%20Digital%2C%20saya%20dari%20pengurus%20yayasan%2Fsekolah%20ingin%20konsultasi%20mengenai%20website%20dan%20aplikasi%20terpadu." target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-skyaccent hover:bg-skyaccent-hover text-white text-xs sm:text-sm font-bold shadow-sm transition-colors">
+          <i data-lucide="message-circle" class="w-4 h-4"></i>
+          Konsultasi WA
+        </a>
+        <button id="mobile-menu-btn" type="button" aria-label="Buka menu navigasi" class="lg:hidden p-2 rounded-xl bg-white border border-slate-200 text-navy hover:bg-skyaccent-soft transition-colors">
+          <i id="menu-icon-open" data-lucide="menu" class="w-5 h-5"></i>
+          <i id="menu-icon-close" data-lucide="x" class="w-5 h-5 hidden"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Dropdown Menu Mobile -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-200 px-4 py-4 space-y-1 shadow-xl">
+      <a href="#masalah" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-skyaccent-soft hover:text-navy">Latar Belakang</a>
+      <a href="#solusi" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-skyaccent-soft hover:text-navy">Solusi</a>
+      <a href="#fitur" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-skyaccent-soft hover:text-navy">Fitur</a>
+      <a href="#perbandingan" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-skyaccent-soft hover:text-navy">Perbandingan</a>
+      <a href="#portofolio" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-skyaccent-soft hover:text-navy">Live Demo</a>
+      <a href="#faq" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-skyaccent-soft hover:text-navy">Q&amp;A</a>
+      <div class="pt-2">
+        <a href="https://wa.me/6285693945592?text=Assalamu%27alaikum%20Dzikru%20Digital%2C%20saya%20dari%20pengurus%20yayasan%2Fsekolah%20ingin%20konsultasi%20mengenai%20website%20dan%20aplikasi%20terpadu." target="_blank" rel="noopener noreferrer" class="mobile-nav-link flex items-center justify-center gap-2 w-full py-3 rounded-xl bg-skyaccent text-white text-sm font-bold shadow-sm">
+          <i data-lucide="message-circle" class="w-4 h-4"></i>
+          Konsultasi WA
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 2. HERO SECTION -->
+    <section id="beranda" class="relative overflow-hidden py-16 sm:py-24">
+      <div class="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-skyaccent-soft blur-3xl opacity-90"></div>
+      <div class="pointer-events-none absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-slate-200/60 blur-3xl"></div>
+
+      <div class="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-skyaccent/30 text-navy text-xs font-bold shadow-sm mb-6">
+          <span class="w-2 h-2 rounded-full bg-skyaccent animate-pulse"></span>
+          Khusus Yayasan, RA/TK, TPA, SD/MI &amp; Lembaga Pendidikan
+        </span>
+
+        <h1 class="text-3xl sm:text-5xl lg:text-[54px] font-extrabold text-navy tracking-tight leading-[1.15]">
+          Kelola Profil, PPDB, Absensi &amp; SPP Sekolah Lebih Rapi, Modern, dan Terpercaya.
+        </h1>
+
+        <p class="mt-6 text-base sm:text-lg text-slate-600 max-w-3xl mx-auto leading-relaxed">
+          Bantu yayasan dan sekolah tampil profesional di mata calon wali murid sekaligus meringankan tugas administrasi guru dan bendahara langsung dari HP—tanpa biaya server bulanan yang membebani.
+        </p>
+
+        <!-- 2 Tombol CTA -->
+        <div class="mt-9 flex flex-col sm:flex-row items-center justify-center gap-3.5">
+          <a href="https://demo-yayasan-terpadu.vercel.app/" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-2xl bg-skyaccent hover:bg-skyaccent-hover text-white text-sm sm:text-base font-bold shadow-md shadow-skyaccent/20 transition-all">
+            <i data-lucide="smartphone" class="w-5 h-5"></i>
+            Coba Live Demo Aplikasi
+          </a>
+          <a href="https://wa.me/6285693945592?text=Assalamu%27alaikum%20Dzikru%20Digital%2C%20saya%20dari%20pengurus%20yayasan%2Fsekolah%20ingin%20konsultasi%20gratis%20mengenai%20website%20dan%20aplikasi%20terpadu." target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-2xl bg-white hover:bg-slate-50 text-navy border-2 border-navy/20 hover:border-navy text-sm sm:text-base font-bold transition-all">
+            <i data-lucide="message-circle" class="w-5 h-5 text-skyaccent"></i>
+            Konsultasi Gratis via WhatsApp
+          </a>
+        </div>
+
+        <!-- Strip Kepercayaan (3 Poin) -->
+        <div class="mt-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-xs sm:text-sm font-semibold text-slate-600">
+          <span class="inline-flex items-center gap-2">
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-skyaccent shrink-0"></i>
+            Tanpa Biaya Server Bulanan
+          </span>
+          <span class="inline-flex items-center gap-2">
+            <i data-lucide="shield-check" class="w-4 h-4 text-skyaccent shrink-0"></i>
+            Aset &amp; Data Milik Yayasan
+          </span>
+          <span class="inline-flex items-center gap-2">
+            <i data-lucide="heart-handshake" class="w-4 h-4 text-skyaccent shrink-0"></i>
+            Pendampingan Sampai Bisa
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. LATAR BELAKANG & KENDALA NYATA (#masalah) -->
+    <section id="masalah" class="scroll-mt-20 py-16 sm:py-20 bg-white border-y border-slate-200/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="text-xs font-bold uppercase tracking-wider text-skyaccent">Latar Belakang Masalah</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-navy mt-2 leading-tight">
+            Kendala yang Sering Dihadapi Yayasan &amp; Sekolah
+          </h2>
+          <p class="text-sm sm:text-base text-slate-600 mt-3">
+            Banyak lembaga pendidikan memiliki program unggulan, namun masih kewalahan di urusan informasi publik dan administrasi harian.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- Kartu 1 -->
+          <div class="bg-cream rounded-2xl p-6 border border-slate-200/90 space-y-3 hover:border-skyaccent/50 transition-colors">
+            <div class="w-11 h-11 rounded-xl bg-skyaccent-soft text-skyaccent flex items-center justify-center">
+              <i data-lucide="file-spreadsheet" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-bold text-base text-navy leading-snug">Info PPDB &amp; Profil Masih Tersebar</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Informasi PPDB dan profil sekolah masih tersebar di grup WA atau brosur kertas sehingga menyulitkan calon wali murid.
+            </p>
+          </div>
+
+          <!-- Kartu 2 -->
+          <div class="bg-cream rounded-2xl p-6 border border-slate-200/90 space-y-3 hover:border-skyaccent/50 transition-colors">
+            <div class="w-11 h-11 rounded-xl bg-skyaccent-soft text-skyaccent flex items-center justify-center">
+              <i data-lucide="book-open-check" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-bold text-base text-navy leading-snug">Rekap Absensi &amp; Ngaji Masih Manual</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Rekap absensi siswa dan setoran ngaji/hafalan masih manual di buku, sehingga menyita waktu guru saat menyusun laporan bulanan.
+            </p>
+          </div>
+
+          <!-- Kartu 3 -->
+          <div class="bg-cream rounded-2xl p-6 border border-slate-200/90 space-y-3 hover:border-skyaccent/50 transition-colors">
+            <div class="w-11 h-11 rounded-xl bg-skyaccent-soft text-skyaccent flex items-center justify-center">
+              <i data-lucide="wallet" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-bold text-base text-navy leading-snug">Pencatatan SPP Rawan Selisih</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Pencatatan SPP dan tunggakan rawan selisih atau terlambat direkap karena masih dicek satu per satu secara manual.
+            </p>
+          </div>
+
+          <!-- Kartu 4 -->
+          <div class="bg-cream rounded-2xl p-6 border border-slate-200/90 space-y-3 hover:border-skyaccent/50 transition-colors">
+            <div class="w-11 h-11 rounded-xl bg-skyaccent-soft text-skyaccent flex items-center justify-center">
+              <i data-lucide="eye" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-bold text-base text-navy leading-snug">Transparansi Program Sulit Dilihat</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Donatur dan orang tua sulit melihat transparansi program serta dokumentasi kegiatan yayasan secara rutin dan terpusat.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. SOLUSI TERPADU (#solusi) -->
+    <section id="solusi" class="scroll-mt-20 py-16 sm:py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="text-xs font-bold uppercase tracking-wider text-skyaccent">Solusi Terpadu</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-navy mt-2">
+            3 Pilar Digitalisasi untuk Kemajuan Lembaga Anda
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <!-- Pilar 1 -->
+          <div class="bg-white rounded-3xl p-7 border border-slate-200 shadow-sm space-y-4">
+            <div class="w-12 h-12 rounded-2xl bg-navy text-skyaccent flex items-center justify-center">
+              <i data-lucide="globe" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-xl font-extrabold text-navy">Website Resmi (.or.id / .sch.id)</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Meningkatkan kepercayaan wali murid dan donatur dengan alamat resmi lembaga yang profesional, rapi, dan mudah muncul di pencarian Google.
+            </p>
+          </div>
+
+          <!-- Pilar 2 -->
+          <div class="bg-skyaccent-soft rounded-3xl p-7 border border-skyaccent/30 shadow-sm space-y-4">
+            <div class="w-12 h-12 rounded-2xl bg-skyaccent text-white flex items-center justify-center">
+              <i data-lucide="smartphone" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-xl font-extrabold text-navy">Aplikasi Manajemen Sekolah (PWA)</h3>
+            <p class="text-sm text-slate-700 leading-relaxed">
+              Ringan diakses di HP guru &amp; admin tanpa perlu download di Play Store. Bisa langsung dipasang ke layar utama HP tanpa memakan memori besar.
+            </p>
+          </div>
+
+          <!-- Pilar 3 -->
+          <div class="bg-white rounded-3xl p-7 border border-slate-200 shadow-sm space-y-4">
+            <div class="w-12 h-12 rounded-2xl bg-navy text-skyaccent flex items-center justify-center">
+              <i data-lucide="send" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-xl font-extrabold text-navy">Alur Komunikasi Otomatis ke WhatsApp</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Memudahkan komunikasi untuk jadwal survei sekolah, pendaftaran PPDB online, konfirmasi donasi, hingga pengingat tagihan langsung ke WhatsApp.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. RINCIAN FITUR LENGKAP DENGAN TAB INTERAKTIF (#fitur) -->
+    <section id="fitur" class="scroll-mt-20 py-16 sm:py-20 bg-white border-y border-slate-200/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <span class="text-xs font-bold uppercase tracking-wider text-skyaccent">Rincian Fitur Lengkap</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-navy mt-2">
+            Semua yang Dibutuhkan Pengurus, Guru &amp; Wali Murid
+          </h2>
+          <p class="text-sm sm:text-base text-slate-600 mt-2">
+            Pilih kategori di bawah ini untuk melihat fitur-fitur utama yang tersedia.
+          </p>
+        </div>
+
+        <!-- Tombol Tab -->
+        <div class="flex flex-wrap justify-center gap-2.5 mb-10">
+          <button type="button" data-tab="website" class="feature-tab-btn px-5 py-2.5 rounded-full text-sm font-bold transition-all bg-navy text-white shadow-sm">
+            Website &amp; PPDB Online
+          </button>
+          <button type="button" data-tab="aplikasi" class="feature-tab-btn px-5 py-2.5 rounded-full text-sm font-bold transition-all bg-cream text-slate-600 border border-slate-200 hover:border-skyaccent hover:text-navy">
+            Aplikasi Guru &amp; TU (PWA)
+          </button>
+          <button type="button" data-tab="donasi" class="feature-tab-btn px-5 py-2.5 rounded-full text-sm font-bold transition-all bg-cream text-slate-600 border border-slate-200 hover:border-skyaccent hover:text-navy">
+            Donasi &amp; Transparansi
+          </button>
+        </div>
+
+        <!-- Panel Tab 1: Website & PPDB Online -->
+        <div id="tab-website" class="tab-panel active grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div class="bg-cream rounded-2xl p-6 border border-slate-200 space-y-2">
+            <div class="w-9 h-9 rounded-xl bg-skyaccent-soft text-skyaccent flex items-center justify-center">
+              <i data-lucide="school" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-bold text-navy text-base">Profil Yayasan &amp; Unit Pendidikan</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">Halaman khusus untuk menampilkan profil yayasan, RA/TPA/Madrasah beserta visi misi dan keunggulan program.</p>
+          </div>
+          <div class="bg-cream rounded-2xl p-6 border border-slate-200 space-y-2">
+            <div class="w-9 h-9 rounded-xl bg-skyaccent-soft text-skyaccent flex items-center justify-center">
+              <i data-lucide="images" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-bold text-navy text-base">Galeri &amp; Berita Kegiatan</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">Dokumentasi foto kegiatan belajar, manasik, wisuda tahfidz, maupun pengumuman terbaru agar wali murid selalu terinfo.</p>
+          </div>
+          <div class="bg-cream rounded-2xl p-6 border border-slate-200 space-y-2">
+            <div class="w-9 h-9 rounded-xl bg-skyaccent-soft text-skyaccent flex items-center justify-center">
+              <i data-lucide="youtube" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-bold text-navy text-base">Embed Video YouTube</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">Tampilkan video profil sekolah atau liputan kegiatan langsung dari kanal YouTube resmi tanpa memperlambat website.</p>
+          </div>
+          <div class="bg-cream rounded-2xl p-6 border border-slate-200 space-y-2">
+            <div class="w-9 h-9 rounded-xl bg-skyaccent-soft text-skyaccent flex items-center justify-center">
+              <i data-lucide="map-pin" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-bold text-navy text-base">Peta Google Maps Terintegrasi</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">Memudahkan calon wali murid menemukan lokasi sekolah secara akurat langsung dengan petunjuk arah di HP mereka.</p>
+          </div>
+          <div class="bg-cream rounded-2xl p-6 border border-slate-200 space-y-2 md:col-span-2 lg:col-span-2">
+            <div class="w-9 h-9 rounded-xl bg-skyaccent-soft text-skyaccent flex items-center justify-center">
+              <i data-lucide="user-plus" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-bold text-navy text-base">Form PPDB Online &amp; Tombol &ldquo;Jadwalkan Survei Sekolah&rdquo;</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">Pendaftaran siswa baru bisa dilakukan dari rumah kapan saja, lengkap dengan tombol khusus yang langsung terhubung ke WhatsApp admin PPDB.</p>
+          </div>
+        </div>
+
+        <!-- Panel Tab 2: Aplikasi Guru & TU (PWA) -->
+        <div id="tab-aplikasi" class="tab-panel grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div class="bg-cream rounded-2xl p-6 border border-slate-200 space-y-2">
+            <div class="w-9 h-9 rounded-xl bg-skyaccent-soft text-skyaccent flex items-center justify-center">
+              <i data-lucide="users" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-bold text-navy text-base">Data Siswa &amp; Guru Terpusat</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">Semua biodata siswa, kelas, kontak wali murid, dan data pengajar tersimpan rapi dalam satu sistem yang aman.</p>
+          </div>
+          <div class="bg-cream rounded-2xl p-6 border border-slate-200 space-y-2">
+            <div class="w-9 h-9 rounded-xl bg-skyaccent-soft text-skyaccent flex items-center justify-center">
+              <i data-lucide="clipboard-check" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-bold text-navy text-base">Absensi Harian/Bulanan dari HP</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">Guru cukup mengetuk status Hadir, Izin, Sakit, atau Alfa lewat HP di kelas. Rekap bulanan otomatis tersusun rapi.</p>
+          </div>
+          <div class="bg-cream rounded-2xl p-6 border border-slate-200 space-y-2">
+            <div class="w-9 h-9 rounded-xl bg-skyaccent-soft text-skyaccent flex items-center justify-center">
+              <i data-lucide="book-marked" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-bold text-navy text-base">Catatan Perkembangan, Mengaji &amp; Hafalan</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">Mencatat progres Iqro/Al-Qur'an, setoran hafalan surat pendek, maupun catatan karakter harian setiap peserta didik.</p>
+          </div>
+          <div class="bg-cream rounded-2xl p-6 border border-slate-200 space-y-2">
+            <div class="w-9 h-9 rounded-xl bg-skyaccent-soft text-skyaccent flex items-center justify-center">
+              <i data-lucide="receipt" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-bold text-navy text-base">Pencatatan SPP &amp; Keuangan per Unit</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">Pantau pembayaran SPP bulanan, pemasukan, pengeluaran, serta laporan keuangan terpisah untuk tiap unit pendidikan.</p>
+          </div>
+          <div class="bg-cream rounded-2xl p-6 border border-slate-200 space-y-2 md:col-span-2 lg:col-span-2">
+            <div class="w-9 h-9 rounded-xl bg-skyaccent-soft text-skyaccent flex items-center justify-center">
+              <i data-lucide="calendar-days" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-bold text-navy text-base">Kalender Akademik Digital</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">Jadwal ujian, libur semester, rapat wali murid, dan kegiatan besar sekolah tertata jelas agar seluruh guru dan orang tua selaras.</p>
+          </div>
+        </div>
+
+        <!-- Panel Tab 3: Donasi & Transparansi -->
+        <div id="tab-donasi" class="tab-panel grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div class="bg-cream rounded-2xl p-6 border border-slate-200 space-y-2">
+            <div class="w-9 h-9 rounded-xl bg-skyaccent-soft text-skyaccent flex items-center justify-center">
+              <i data-lucide="heart-handshake" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-bold text-navy text-base">Halaman ZISWAF &amp; Donasi Yayasan</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">Kanal khusus untuk menggalang donasi beasiswa yatim, pembangunan kelas, atau operasional dakwah secara profesional.</p>
+          </div>
+          <div class="bg-cream rounded-2xl p-6 border border-slate-200 space-y-2">
+            <div class="w-9 h-9 rounded-xl bg-skyaccent-soft text-skyaccent flex items-center justify-center">
+              <i data-lucide="qr-code" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-bold text-navy text-base">Transfer Bank &amp; QRIS Statis Bebas Potongan</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">Dana donasi langsung masuk ke rekening resmi yayasan dengan tombol salin nomor rekening dan tampilan QRIS yang jelas.</p>
+          </div>
+          <div class="bg-cream rounded-2xl p-6 border border-slate-200 space-y-2">
+            <div class="w-9 h-9 rounded-xl bg-skyaccent-soft text-skyaccent flex items-center justify-center">
+              <i data-lucide="file-check-2" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-bold text-navy text-base">Laporan &amp; Dokumentasi Program Sosial</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">Sajikan ringkasan dan foto penyaluran program untuk menjaga kepercayaan dan amanah para donatur.</p>
+          </div>
+          <div class="bg-cream rounded-2xl p-6 border border-slate-200 space-y-2">
+            <div class="w-9 h-9 rounded-xl bg-skyaccent-soft text-skyaccent flex items-center justify-center">
+              <i data-lucide="megaphone" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-bold text-navy text-base">Pengumuman Resmi untuk Wali Murid</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">Papan informasi digital terpusat agar surat edaran dan pengumuman penting tidak tenggelam di grup percakapan.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. TABEL PERBANDINGAN (#perbandingan) -->
+    <section id="perbandingan" class="scroll-mt-20 py-16 sm:py-20">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="text-xs font-bold uppercase tracking-wider text-skyaccent">Perbandingan Nyata</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-navy mt-2">
+            Cara Manual vs Website &amp; Aplikasi Dzikru Digital
+          </h2>
+          <p class="text-sm sm:text-base text-slate-600 mt-2">
+            Geser tabel ke samping jika membuka melalui layar HP.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse min-w-[640px]">
+              <thead>
+                <tr class="bg-navy text-white text-xs sm:text-sm">
+                  <th class="py-4 px-5 font-bold w-[26%]">Aspek</th>
+                  <th class="py-4 px-5 font-bold w-[37%]">Cara Manual / Buku &amp; Excel</th>
+                  <th class="py-4 px-5 font-bold w-[37%] bg-navy-light text-sky-300">Website &amp; Aplikasi Dzikru Digital</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200/80 text-xs sm:text-sm">
+                <tr class="bg-white">
+                  <td class="py-4 px-5 font-bold text-navy">Pencarian Info oleh Wali Murid</td>
+                  <td class="py-4 px-5 text-slate-600">Harus bertanya berulang kali di WA atau mencari brosur lama.</td>
+                  <td class="py-4 px-5 font-semibold text-navy bg-skyaccent-soft/60">Tersedia 24 jam di website resmi &amp; mudah ditemukan di Google.</td>
+                </tr>
+                <tr class="bg-cream/60">
+                  <td class="py-4 px-5 font-bold text-navy">Pendaftaran PPDB</td>
+                  <td class="py-4 px-5 text-slate-600">Ambil formulir kertas di lokasi dan ketik ulang ke buku induk.</td>
+                  <td class="py-4 px-5 font-semibold text-navy bg-skyaccent-soft/60">Isi form online dari HP &amp; bisa langsung jadwalkan survei via WA.</td>
+                </tr>
+                <tr class="bg-white">
+                  <td class="py-4 px-5 font-bold text-navy">Absensi &amp; Rekap Bulanan</td>
+                  <td class="py-4 px-5 text-slate-600">Centang manual di buku kertas, rawan hilang dan lama direkap.</td>
+                  <td class="py-4 px-5 font-semibold text-navy bg-skyaccent-soft/60">Input cepat lewat HP guru, rekap bulanan otomatis tersusun.</td>
+                </tr>
+                <tr class="bg-cream/60">
+                  <td class="py-4 px-5 font-bold text-navy">Pencatatan SPP &amp; Laporan</td>
+                  <td class="py-4 px-5 text-slate-600">Cek manual satu per satu, rawan selisih hitungan saat tutup buku.</td>
+                  <td class="py-4 px-5 font-semibold text-navy bg-skyaccent-soft/60">Tercatat rapi per unit pendidikan, laporan siap dibagikan kapan saja.</td>
+                </tr>
+                <tr class="bg-white">
+                  <td class="py-4 px-5 font-bold text-navy">Kepemilikan Data &amp; Aset</td>
+                  <td class="py-4 px-5 text-slate-600">Tersimpan di laptop pribadi guru/admin tertentu (sulit serah terima).</td>
+                  <td class="py-4 px-5 font-semibold text-navy bg-skyaccent-soft/60">100% akun domain &amp; database resmi atas nama Yayasan/Sekolah.</td>
+                </tr>
+                <tr class="bg-cream/60">
+                  <td class="py-4 px-5 font-bold text-navy">Biaya Server Bulanan</td>
+                  <td class="py-4 px-5 text-slate-600">Biasanya harus sewa hosting/sistem berlangganan mahal tiap bulan.</td>
+                  <td class="py-4 px-5 font-semibold text-navy bg-skyaccent-soft/60">Hemat tanpa biaya server bulanan yang membebani kas yayasan.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. STUDI KASUS & LIVE DEMO NYATA (#portofolio) -->
+    <section id="portofolio" class="scroll-mt-20 py-16 sm:py-20 bg-white border-y border-slate-200/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="text-xs font-bold uppercase tracking-wider text-skyaccent">Studi Kasus &amp; Live Demo Nyata</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-navy mt-2">
+            Bukan Sekadar Konsep — Silakan Coba Sendiri
+          </h2>
+          <p class="text-sm sm:text-base text-slate-600 mt-3">
+            Coba simulasi aplikasi dengan data fiktif atau kunjungi langsung website resmi yang sudah aktif digunakan.
+          </p>
+        </div>
+
+        <!-- Grid 2 Kartu Showcase Berdampingan -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
+          <!-- KARTU 1 (UNGGULAN): APLIKASI LIVE DEMO -->
+          <div class="bg-navy text-white rounded-3xl p-7 sm:p-8 shadow-2xl border-2 border-skyaccent/60 flex flex-col justify-between gap-6">
+            <div class="space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-skyaccent text-white text-xs font-extrabold tracking-wide uppercase">
+                  <span class="w-2 h-2 rounded-full bg-white animate-pulse"></span>
+                  Aplikasi Live Demo
+                </span>
+                <span class="text-xs font-semibold text-sky-300">Data Fiktif &bull; Aman Dicoba</span>
+              </div>
+
+              <h3 class="text-2xl sm:text-[26px] font-extrabold leading-tight">
+                Portal Yayasan &amp; Sekolah Terpadu (Cendekia Nusantara)
+              </h3>
+
+              <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+                Simulasi interaktif dengan data fiktif (aman dicoba). Pengunjung bisa langsung klik 1 kali tanpa password untuk mencoba peran <strong class="text-white">Admin/Guru</strong> maupun <strong class="text-white">Wali Murid</strong>—mulai dari absensi harian, setoran mengaji, hingga pantauan SPP.
+              </p>
+
+              <div class="flex flex-wrap gap-2 pt-1">
+                <span class="px-3 py-1 rounded-lg bg-white/10 text-xs font-semibold text-sky-200">Login 1 Klik</span>
+                <span class="px-3 py-1 rounded-lg bg-white/10 text-xs font-semibold text-sky-200">Peran Admin / Guru</span>
+                <span class="px-3 py-1 rounded-lg bg-white/10 text-xs font-semibold text-sky-200">Peran Wali Murid</span>
+                <span class="px-3 py-1 rounded-lg bg-white/10 text-xs font-semibold text-sky-200">Absensi &amp; Ngaji</span>
+                <span class="px-3 py-1 rounded-lg bg-white/10 text-xs font-semibold text-sky-200">Pantauan SPP</span>
+              </div>
+            </div>
+
+            <div class="pt-2">
+              <a href="https://demo-yayasan-terpadu.vercel.app/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 w-full py-3.5 px-6 rounded-2xl bg-skyaccent hover:bg-skyaccent-hover text-white text-sm sm:text-base font-bold shadow-lg transition-all">
+                <i data-lucide="smartphone" class="w-5 h-5"></i>
+                Buka Live Demo Aplikasi
+                <i data-lucide="external-link" class="w-4 h-4"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- KARTU 2: WEBSITE RESMI LIVE -->
+          <div class="bg-cream text-navy rounded-3xl p-7 sm:p-8 shadow-sm border-2 border-slate-200 flex flex-col justify-between gap-6">
+            <div class="space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-navy text-sky-300 text-xs font-extrabold tracking-wide uppercase">
+                  <span class="w-2 h-2 rounded-full bg-skyaccent"></span>
+                  Website Resmi Live
+                </span>
+                <span class="text-xs font-semibold text-slate-500 flex items-center gap-1">
+                  <i data-lucide="map-pin" class="w-3.5 h-3.5 text-skyaccent"></i>
+                  Pasar Minggu, Jaksel
+                </span>
+              </div>
+
+              <h3 class="text-2xl sm:text-[26px] font-extrabold leading-tight">
+                Yayasan Miftahul Jannah (Pasar Minggu, Jakarta Selatan)
+              </h3>
+
+              <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+                Studi kasus website resmi yang sudah aktif menggunakan domain <strong>miftahuljannah-psminggu.or.id</strong>, mencakup unit <strong>RA, TPA, Majlis Ta'lim</strong>, galeri kegiatan, dan pendaftaran <strong>PPDB online</strong>.
+              </p>
+
+              <div class="flex flex-wrap gap-2 pt-1">
+                <span class="px-3 py-1 rounded-lg bg-white border border-slate-200 text-xs font-semibold text-navy">Domain .or.id</span>
+                <span class="px-3 py-1 rounded-lg bg-white border border-slate-200 text-xs font-semibold text-navy">Unit RA &amp; TPA</span>
+                <span class="px-3 py-1 rounded-lg bg-white border border-slate-200 text-xs font-semibold text-navy">Majlis Ta'lim</span>
+                <span class="px-3 py-1 rounded-lg bg-white border border-slate-200 text-xs font-semibold text-navy">Galeri Kegiatan</span>
+                <span class="px-3 py-1 rounded-lg bg-white border border-slate-200 text-xs font-semibold text-navy">PPDB Online</span>
+              </div>
+            </div>
+
+            <div class="pt-2">
+              <a href="https://miftahuljannah-psminggu.or.id" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 w-full py-3.5 px-6 rounded-2xl bg-navy hover:bg-navy-light text-white text-sm sm:text-base font-bold shadow-sm transition-all">
+                <i data-lucide="globe" class="w-5 h-5 text-skyaccent"></i>
+                Buka Website Resmi
+                <i data-lucide="external-link" class="w-4 h-4"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. JAMINAN KEPEMILIKAN & ALUR KERJA (4 LANGKAH) -->
+    <section class="py-16 sm:py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        <div class="text-center max-w-2xl mx-auto">
+          <span class="text-xs font-bold uppercase tracking-wider text-skyaccent">Alur Kerja &amp; Jaminan</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-navy mt-2">
+            4 Langkah Mudah Menuju Sistem Digital
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-2.5">
+            <span class="inline-flex w-9 h-9 rounded-xl bg-navy text-skyaccent font-extrabold items-center justify-center text-sm">1</span>
+            <h3 class="font-bold text-navy text-base">Diskusi &amp; Pemetaan Kebutuhan (Gratis)</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">Ngobrol santai memahami jumlah unit, kebiasaan admin/guru, serta fitur yang paling prioritas.</p>
+          </div>
+
+          <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-2.5">
+            <span class="inline-flex w-9 h-9 rounded-xl bg-navy text-skyaccent font-extrabold items-center justify-center text-sm">2</span>
+            <h3 class="font-bold text-navy text-base">Perancangan &amp; Demo Konsep</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">Kami susun rancangan tampilan dan alur kerja agar pengurus bisa mencoba langsung sebelum dipasang penuh.</p>
+          </div>
+
+          <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-2.5">
+            <span class="inline-flex w-9 h-9 rounded-xl bg-navy text-skyaccent font-extrabold items-center justify-center text-sm">3</span>
+            <h3 class="font-bold text-navy text-base">Pemasangan Domain, Database &amp; Pelatihan Admin/Guru</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">Setup domain resmi, database aman, disertai panduan dan pelatihan singkat untuk admin serta guru.</p>
+          </div>
+
+          <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-2.5">
+            <span class="inline-flex w-9 h-9 rounded-xl bg-navy text-skyaccent font-extrabold items-center justify-center text-sm">4</span>
+            <h3 class="font-bold text-navy text-base">Serah Terima Aset atas nama Yayasan + Pendampingan</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">Seluruh akses diserahkan penuh atas nama Yayasan dengan pendampingan setelah sistem resmi digunakan.</p>
+          </div>
+        </div>
+
+        <!-- Kotak Highlight Jaminan Kepemilikan -->
+        <div class="bg-skyaccent-soft border-2 border-skyaccent/40 rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row items-center gap-5">
+          <div class="w-14 h-14 rounded-2xl bg-skyaccent text-white flex items-center justify-center shrink-0 shadow-md">
+            <i data-lucide="shield-check" class="w-7 h-7"></i>
+          </div>
+          <div class="text-center sm:text-left">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-skyaccent">Jaminan Kepemilikan Penuh</span>
+            <p class="text-base sm:text-lg font-extrabold text-navy mt-1 leading-snug">
+              &ldquo;Seluruh domain, akun database, dan file sistem menjadi milik resmi Yayasan/Sekolah—bukan disewa selamanya ke developer.&rdquo;
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. FAQ / TANYA JAWAB INTERAKTIF (#faq) -->
+    <section id="faq" class="scroll-mt-20 py-16 sm:py-20 bg-white border-y border-slate-200/80">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-10">
+          <span class="text-xs font-bold uppercase tracking-wider text-skyaccent">Tanya Jawab (Q&amp;A)</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-navy mt-2">
+            Pertanyaan yang Sering Diajukan
+          </h2>
+        </div>
+
+        <div class="space-y-3">
+          <!-- FAQ 1 -->
+          <div class="faq-item open bg-cream rounded-2xl border border-slate-200 overflow-hidden">
+            <button type="button" class="faq-trigger w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-bold text-sm sm:text-base text-navy hover:bg-skyaccent-soft/60 transition-colors">
+              <span>Apakah pengurus/guru harus jago IT?</span>
+              <i data-lucide="chevron-down" class="faq-chevron w-4 h-4 text-skyaccent shrink-0 transition-transform duration-200"></i>
+            </button>
+            <div class="faq-content px-5 pb-4 pt-3 text-sm text-slate-600 leading-relaxed border-t border-slate-200/60">
+              Tidak sama sekali. Tampilan dirancang sederhana dan mudah dipahami layaknya aplikasi sehari-hari di HP. Saat serah terima juga disertai sesi pelatihan singkat agar admin dan guru langsung nyaman memakainya.
+            </div>
+          </div>
+
+          <!-- FAQ 2 -->
+          <div class="faq-item bg-cream rounded-2xl border border-slate-200 overflow-hidden">
+            <button type="button" class="faq-trigger w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-bold text-sm sm:text-base text-navy hover:bg-skyaccent-soft/60 transition-colors">
+              <span>Apakah ada biaya langganan server bulanan yang mahal?</span>
+              <i data-lucide="chevron-down" class="faq-chevron w-4 h-4 text-skyaccent shrink-0 transition-transform duration-200"></i>
+            </button>
+            <div class="faq-content px-5 pb-4 pt-3 text-sm text-slate-600 leading-relaxed border-t border-slate-200/60">
+              Tidak. Sistem dibangun dengan teknologi cloud modern yang hemat sehingga memanfaatkan kuota gratis untuk pemakaian standar lembaga pendidikan. Anda hanya perlu memikirkan perpanjangan nama domain tahunan (seperti .or.id / .sch.id).
+            </div>
+          </div>
+
+          <!-- FAQ 3 -->
+          <div class="faq-item bg-cream rounded-2xl border border-slate-200 overflow-hidden">
+            <button type="button" class="faq-trigger w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-bold text-sm sm:text-base text-navy hover:bg-skyaccent-soft/60 transition-colors">
+              <span>Bagaimana jika yayasan punya lebih dari 1 unit (misal RA, TPA, dan Majlis Ta'lim)?</span>
+              <i data-lucide="chevron-down" class="faq-chevron w-4 h-4 text-skyaccent shrink-0 transition-transform duration-200"></i>
+            </button>
+            <div class="faq-content px-5 pb-4 pt-3 text-sm text-slate-600 leading-relaxed border-t border-slate-200/60">
+              Sangat bisa. Semua unit pendidikan dan kegiatan bisa terintegrasi dalam satu website resmi yayasan, sementara data siswa, absensi, dan keuangan tetap terpisah rapi per unitnya.
+            </div>
+          </div>
+
+          <!-- FAQ 4 -->
+          <div class="faq-item bg-cream rounded-2xl border border-slate-200 overflow-hidden">
+            <button type="button" class="faq-trigger w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-bold text-sm sm:text-base text-navy hover:bg-skyaccent-soft/60 transition-colors">
+              <span>Berapa lama proses pembuatannya?</span>
+              <i data-lucide="chevron-down" class="faq-chevron w-4 h-4 text-skyaccent shrink-0 transition-transform duration-200"></i>
+            </button>
+            <div class="faq-content px-5 pb-4 pt-3 text-sm text-slate-600 leading-relaxed border-t border-slate-200/60">
+              Bergantung pada kelengkapan data profil lembaga dan cakupan fitur yang dipilih. Estimasi waktu yang jelas akan kami sampaikan setelah sesi diskusi pemetaan kebutuhan awal.
+            </div>
+          </div>
+
+          <!-- FAQ 5 -->
+          <div class="faq-item bg-cream rounded-2xl border border-slate-200 overflow-hidden">
+            <button type="button" class="faq-trigger w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-bold text-sm sm:text-base text-navy hover:bg-skyaccent-soft/60 transition-colors">
+              <span>Apakah bisa konsultasi dulu tanpa langsung pesan?</span>
+              <i data-lucide="chevron-down" class="faq-chevron w-4 h-4 text-skyaccent shrink-0 transition-transform duration-200"></i>
+            </button>
+            <div class="faq-content px-5 pb-4 pt-3 text-sm text-slate-600 leading-relaxed border-t border-slate-200/60">
+              Tentu saja. Silakan hubungi kami lewat WhatsApp untuk ngobrol santai atau menjadwalkan demo online singkat selama 10 menit tanpa ada kewajiban memesan.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. CTA PENUTUP (#kontak) -->
+    <section id="kontak" class="scroll-mt-20 py-16 sm:py-20 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-4xl mx-auto bg-navy text-white rounded-3xl p-8 sm:p-14 text-center shadow-2xl space-y-6">
+        <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 text-sky-300 text-xs font-bold">
+          Diskusi Santai &amp; Demo Online 10 Menit
+        </span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold leading-tight">
+          Siap Membuat Yayasan &amp; Sekolah Anda Tampil Lebih Rapi dan Terpercaya?
+        </h2>
+        <p class="text-sm sm:text-base text-slate-300 max-w-xl mx-auto leading-relaxed">
+          Mari jadwalkan diskusi santai atau demo online singkat selama 10 menit bersama pengurus yayasan dan kepala sekolah untuk memetakan kebutuhan Anda.
+        </p>
+
+        <div class="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3.5">
+          <a href="https://wa.me/6285693945592?text=Assalamu%27alaikum%20Dzikru%20Digital%2C%20saya%20dari%20pengurus%20yayasan%2Fsekolah%20ingin%20menjadwalkan%20diskusi%20santai%20atau%20demo%20online%2010%20menit." target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-2xl bg-skyaccent hover:bg-skyaccent-hover text-white text-sm sm:text-base font-bold shadow-lg transition-all">
+            <i data-lucide="message-circle" class="w-5 h-5"></i>
+            Konsultasi Gratis via WhatsApp
+          </a>
+          <a href="https://demo-yayasan-terpadu.vercel.app/" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl bg-white/10 hover:bg-white/20 text-white border border-white/25 text-sm sm:text-base font-bold transition-all">
+            <i data-lucide="smartphone" class="w-5 h-5 text-sky-300"></i>
+            Coba Live Demo Aplikasi
+          </a>
+        </div>
+
+        <p class="text-xs text-slate-400">
+          WhatsApp: 0856-9394-5592 &bull; Respon ramah &bull; Tanpa komitmen pemesanan
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-navy-dark text-slate-300 py-10 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left text-xs sm:text-sm">
+      <div class="space-y-1">
+        <p class="font-bold text-white">Dzikru Digital — Jasa Website &amp; Aplikasi Tanpa Ribet untuk Yayasan, Sekolah &amp; UMKM | Jakarta Selatan</p>
+        <p class="text-slate-400 text-xs">&copy; 2026 Dzikru Digital. Seluruh hak cipta dilindungi.</p>
+      </div>
+      <a href="#beranda" class="inline-flex items-center gap-1.5 text-sky-300 hover:text-white font-semibold transition-colors shrink-0">
+        <i data-lucide="arrow-up" class="w-4 h-4"></i>
+        Kembali ke atas
+      </a>
+    </div>
+  </footer>
+
+  <!-- JAVASCRIPT SEDERHANA (DOMContentLoaded) -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      // 1. Inisialisasi ikon Lucide
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+
+      // 2. Menu Hamburger Mobile
+      var menuBtn = document.getElementById('mobile-menu-btn');
+      var mobileMenu = document.getElementById('mobile-menu');
+      var iconOpen = document.getElementById('menu-icon-open');
+      var iconClose = document.getElementById('menu-icon-close');
+      var mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+      function setMenuState(isOpen) {
+        if (!mobileMenu || !iconOpen || !iconClose) return;
+        if (isOpen) {
+          mobileMenu.classList.remove('hidden');
+          iconOpen.classList.add('hidden');
+          iconClose.classList.remove('hidden');
+        } else {
+          mobileMenu.classList.add('hidden');
+          iconOpen.classList.remove('hidden');
+          iconClose.classList.add('hidden');
+        }
+      }
+
+      if (menuBtn && mobileMenu) {
+        menuBtn.addEventListener('click', function () {
+          var isCurrentlyHidden = mobileMenu.classList.contains('hidden');
+          setMenuState(isCurrentlyHidden);
+        });
+      }
+
+      mobileLinks.forEach(function (link) {
+        link.addEventListener('click', function () {
+          setMenuState(false);
+        });
+      });
+
+      // 3. Tab Fitur Interaktif
+      var tabButtons = document.querySelectorAll('.feature-tab-btn');
+      var tabPanels = document.querySelectorAll('.tab-panel');
+
+      tabButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var targetTab = btn.getAttribute('data-tab');
+
+          // Reset semua tombol tab
+          tabButtons.forEach(function (b) {
+            b.className = 'feature-tab-btn px-5 py-2.5 rounded-full text-sm font-bold transition-all bg-cream text-slate-600 border border-slate-200 hover:border-skyaccent hover:text-navy';
+          });
+
+          // Aktifkan tombol terpilih
+          btn.className = 'feature-tab-btn px-5 py-2.5 rounded-full text-sm font-bold transition-all bg-navy text-white shadow-sm';
+
+          // Tampilkan panel terpilih
+          tabPanels.forEach(function (panel) {
+            if (panel.id === 'tab-' + targetTab) {
+              panel.classList.add('active');
+            } else {
+              panel.classList.remove('active');
+            }
+          });
+        });
+      });
+
+      // 4. Accordion FAQ
+      var faqTriggers = document.querySelectorAll('.faq-trigger');
+      faqTriggers.forEach(function (trigger) {
+        trigger.addEventListener('click', function () {
+          var item = trigger.parentElement;
+          if (!item) return;
+          item.classList.toggle('open');
+        });
+      });
+    });
+  </script>
+</body>
+</html>
